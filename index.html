@@ -1,2 +1,305 @@
 <!DOCTYPE html>
-<p>MEOW!</p>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA.inc</title>
+    <style>
+        /* --- 1. THEME & VARIABLES --- */
+        :root {
+            /* Vertical Blue to Purple Gradient */
+            --bg-gradient: linear-gradient(180deg, #0f172a 0%, #1e1b4b 30%, #4c1d95 70%, #5b21b6 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #818cf8;
+            --font-main: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed; /* Keeps gradient still while scrolling */
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding-bottom: 4rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- 2. HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+
+        .github-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .github-link:hover { color: var(--text-main); }
+
+        /* --- 3. HERO & MASCOT --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mascot-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mascot-img {
+            width: 100px;
+            height: 100px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        .speech-bubble {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1rem;
+            max-width: 220px;
+            font-size: 0.85rem;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            left: -6px; top: 20px;
+            width: 12px; height: 12px;
+            background: var(--card-bg);
+            border-left: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            transform: rotate(45deg);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #0f172a;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(129, 140, 248, 0.3);
+        }
+
+        /* --- 4. CONTENT SECTIONS --- */
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        strong { color: var(--text-main); }
+
+        /* --- 5. AI MODELS TIMELINE --- */
+        .ai-timeline {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin: 2rem 0;
+        }
+
+        .ai-node {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 120px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .ai-arrow {
+            color: var(--accent);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .model-desc {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--accent);
+        }
+
+        /* --- 6. IFRAME --- */
+        .iframe-container {
+            width: 100%;
+            height: 400px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            margin-top: 1rem;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- 7. FOOTER --- */
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .hero { flex-direction: column; text-align: center; }
+            .speech-bubble::after { left: 50%; top: -7px; transform: translateX(-50%) rotate(-135deg); }
+            .ai-timeline { flex-direction: column; align-items: stretch; }
+            .ai-arrow { transform: rotate(90deg); align-self: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">SA.inc</div>
+            <!-- REPLACE WITH YOUR GITHUB LINK -->
+            <a href="https://github.com/yourusername" class="github-link" target="_blank">GitHub ↗</a>
+        </header>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-text">
+                <h1>SA.inc</h1>
+                <a href="https://github.com/yourusername" class="cta-btn" target="_blank">Look into my Projects on Github!!!</a>
+            </div>
+
+            <div class="mascot-wrapper">
+                <!-- REPLACE WITH YOUR SVG PATH -->
+                <img src="assets/mascot.svg" alt="Mascot" class="mascot-img">
+                <div class="speech-bubble">
+                    I love making software. If u WANT to support me then come to the Github linked on the top if u want to. I want great devs on my side so i can make programs easily!
+                </div>
+            </div>
+        </div>
+
+        <!-- About Me -->
+        <section>
+            <h2>About Me.</h2>
+            <p>I love to build software for myself and u! (kinda.)</p>
+            <p>Ive been making them since 2024 even before I made a github account. But ive been bored since and i knew that github will give me a WIDER audience! So, i decided to make the github account and it wasnt worth it BC NO ONE FOLLOWED ME BUT ONLY ONE PERSON DID for some reason... His name is Arpit Rajj on india for some reason and did not do anything.</p>
+            <p>So, i started making repos like <strong>Paint.net-on-linux</strong>, <strong>tetris on uefi</strong>, <strong>SA.inc-Sandbox</strong>, <strong>UEFIText</strong> (TRIED MY BEST project) and this website right here! And hey, im in linux mint 22.3!</p>
+        </section>
+
+        <!-- What im gonna do now -->
+        <section>
+            <h2>What im gonna do now</h2>
+            <p>I may think that i have to go on discord (BUT ITS FUCKED BY AGE VERIFICATION SO WTH!!!) but im thinking not to so IM SCREWED now what? that made me more bored then expected!</p>
+            <p>I TRIED to learn python, html, css and js but my brain is very soggy so im disappointed until i found AI. I think i kinda CAN do it by this point so i was on a series of free ai models and so here u go!!!!!</p>
+        </section>
+
+        <!-- AI Models -->
+        <section>
+            <h2>AI Models!</h2>
+            <p style="font-size: 0.9rem; opacity: 0.8;">(Remember its in the free tier so idk the models AT ALL! but i know some...)</p>
+
+            <!-- Visual Timeline -->
+            <div class="ai-timeline">
+                <div class="ai-node">ChatGPT</div>
+                <div class="ai-arrow">→</div>
+                <div class="ai-node">Claude</div>
+                <div class="ai-arrow">→</div>
+                <div class="ai-node">Gemini</div>
+                <div class="ai-arrow">→</div>
+                <div class="ai-node">Deepseek</div>
+                <div class="ai-arrow">→</div>
+                <div class="ai-node">ChatGPT</div>
+                <div class="ai-arrow">→</div>
+                <div class="ai-node" style="border-color: var(--accent); background: rgba(129, 140, 248, 0.1);">Qwen</div>
+            </div>
+
+            <!-- Descriptions -->
+            <div class="model-desc"><strong>ChatGPT:</strong> using my email but its long deleted and open ai fk u sam altman it also wasted my time.</div>
+            <div class="model-desc"><strong>Claude:</strong> but its free tier is crap wasted a lot of time 30+ hours wasted bc of limits i still have it but so bad that its nope sonnet only.</div>
+            <div class="model-desc"><strong>Deepseek:</strong> good but suspension bad so i deleted my account default model.</div>
+            <div class="model-desc"><strong>GEMINI:</strong> did the heavy lifting 3.1 pro 3.5 medium i forgot name.</div>
+            <div class="model-desc"><strong>ChatGPT:</strong> DID MORE LIFTING but ofc fk u and did it slower and free tier fucked up.</div>
+            <div class="model-desc" style="border-color: #fff;"><strong>Qwen:</strong> finally the sweet spot i need its Qwen3.7-Plus model did all the work i need! its not shitty like openai is.</div>
+        </section>
+
+        <!-- What is gonna happen now -->
+        <section>
+            <h2>What is gonna happen now????</h2>
+            <p>Of course, I'm a 15 year old guy that i tinker windows, linux and its tools, functionality and all stuff I EVEN LOOKED AT THE GATES AND STUFF THAT MAKES COMPUTERS COMPUTING!!!!</p>
+            <p>So, that is it for this Website i made for the FRICKIN FIRST TIME!!!!</p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; font-size: 1.1rem;">Heres an iframe of the old website i made in just HTML!!!!!</h3>
+            <div class="iframe-container">
+                <!-- REPLACE 'old.html' WITH YOUR ACTUAL OLD FILE NAME -->
+                <iframe src="old.html" title="Old Website"></iframe>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>SA.inc &mdash; "it kinda works? which one debian or ubuntu or fedora????? i want to pick windows 7 bc its bloat-free"</p>
+        </footer>
+    </div>
+
+</body>
+</html>
