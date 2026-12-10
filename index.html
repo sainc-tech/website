@@ -21,7 +21,7 @@
 
         body {
             background: var(--bg-gradient);
-            background-attachment: fixed; /* Keeps gradient still while scrolling */
+            background-attachment: fixed;
             color: var(--text-main);
             font-family: var(--font-main);
             line-height: 1.7;
@@ -143,38 +143,65 @@
         p { margin-bottom: 1rem; color: var(--text-muted); }
         strong { color: var(--text-main); }
 
-        /* --- 5. AI MODELS TIMELINE --- */
+        /* --- 5. AI MODELS TIMELINE (WITH IMAGES) --- */
         .ai-timeline {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 1rem;
-            overflow-x: auto;
+            flex-wrap: wrap;
+            margin: 2.5rem 0;
             padding: 1rem 0;
-            margin: 2rem 0;
         }
 
         .ai-node {
-            background: rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* The sleek image box */
+        .model-img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 1rem;
-            min-width: 120px;
-            text-align: center;
-            font-size: 0.9rem;
-            font-weight: 600;
+            border-radius: 16px;
+            padding: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .model-img:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(129, 140, 248, 0.4);
+            border-color: var(--accent);
+        }
+
+        .model-name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .ai-arrow {
             color: var(--accent);
             font-size: 1.5rem;
-            flex-shrink: 0;
+            font-weight: bold;
+            opacity: 0.6;
         }
 
         .model-desc {
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
             padding-left: 1rem;
-            border-left: 2px solid var(--accent);
+            border-left: 3px solid var(--card-border);
+            transition: border-color 0.2s;
+        }
+
+        .model-desc:hover {
+            border-left-color: var(--accent);
         }
 
         /* --- 6. IFRAME --- */
@@ -207,8 +234,8 @@
         @media (max-width: 600px) {
             .hero { flex-direction: column; text-align: center; }
             .speech-bubble::after { left: 50%; top: -7px; transform: translateX(-50%) rotate(-135deg); }
-            .ai-timeline { flex-direction: column; align-items: stretch; }
-            .ai-arrow { transform: rotate(90deg); align-self: center; }
+            .ai-timeline { flex-direction: column; }
+            .ai-arrow { transform: rotate(90deg); }
         }
     </style>
 </head>
@@ -230,7 +257,6 @@
             </div>
 
             <div class="mascot-wrapper">
-                <!-- REPLACE WITH YOUR SVG PATH -->
                 <img src="assets/mascot.svg" alt="Mascot" class="mascot-img">
                 <div class="speech-bubble">
                     I love making software. If u WANT to support me then come to the Github linked on the top if u want to. I want great devs on my side so i can make programs easily!
@@ -258,19 +284,42 @@
             <h2>AI Models!</h2>
             <p style="font-size: 0.9rem; opacity: 0.8;">(Remember its in the free tier so idk the models AT ALL! but i know some...)</p>
 
-            <!-- Visual Timeline -->
+            <!-- Visual Timeline with IMAGES -->
             <div class="ai-timeline">
-                <div class="ai-node">ChatGPT</div>
+                <div class="ai-node">
+                    <img src="assets/chatgpt.png" alt="ChatGPT" class="model-img">
+                    <span class="model-name">ChatGPT</span>
+                </div>
                 <div class="ai-arrow">→</div>
-                <div class="ai-node">Claude</div>
+
+                <div class="ai-node">
+                    <img src="assets/claude.png" alt="Claude" class="model-img">
+                    <span class="model-name">Claude</span>
+                </div>
                 <div class="ai-arrow">→</div>
-                <div class="ai-node">Gemini</div>
+
+                <div class="ai-node">
+                    <img src="assets/gemini.png" alt="Gemini" class="model-img">
+                    <span class="model-name">Gemini</span>
+                </div>
                 <div class="ai-arrow">→</div>
-                <div class="ai-node">Deepseek</div>
+
+                <div class="ai-node">
+                    <img src="assets/deepseek.png" alt="Deepseek" class="model-img">
+                    <span class="model-name">Deepseek</span>
+                </div>
                 <div class="ai-arrow">→</div>
-                <div class="ai-node">ChatGPT</div>
+
+                <div class="ai-node">
+                    <img src="assets/chatgpt.png" alt="ChatGPT" class="model-img">
+                    <span class="model-name">ChatGPT</span>
+                </div>
                 <div class="ai-arrow">→</div>
-                <div class="ai-node" style="border-color: var(--accent); background: rgba(129, 140, 248, 0.1);">Qwen</div>
+
+                <div class="ai-node">
+                    <img src="assets/qwen.png" alt="Qwen" class="model-img" style="border-color: var(--accent); background: rgba(129, 140, 248, 0.1);">
+                    <span class="model-name" style="color: var(--accent);">Qwen</span>
+                </div>
             </div>
 
             <!-- Descriptions -->
@@ -279,7 +328,7 @@
             <div class="model-desc"><strong>Deepseek:</strong> good but suspension bad so i deleted my account default model.</div>
             <div class="model-desc"><strong>GEMINI:</strong> did the heavy lifting 3.1 pro 3.5 medium i forgot name.</div>
             <div class="model-desc"><strong>ChatGPT:</strong> DID MORE LIFTING but ofc fk u and did it slower and free tier fucked up.</div>
-            <div class="model-desc" style="border-color: #fff;"><strong>Qwen:</strong> finally the sweet spot i need its Qwen3.7-Plus model did all the work i need! its not shitty like openai is.</div>
+            <div class="model-desc" style="border-left-color: var(--accent);"><strong>Qwen:</strong> finally the sweet spot i need its Qwen3.7-Plus model did all the work i need! its not shitty like openai is.</div>
         </section>
 
         <!-- What is gonna happen now -->
